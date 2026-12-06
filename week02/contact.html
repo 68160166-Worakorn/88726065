@@ -16,29 +16,30 @@
                 <legend>แบบฟอร์มติดต่อ</legend>
 
                 <label for="name">ชื่อ</label>
-                <input type="text" id="name" name="name" required />
+                <input type="text" id="name" name="name" required tabindex="1" />
 
                 <label for="email">อีเมล</label>
-                <input type="email" id="email" name="email" required />
+                <input type="email" id="email" name="email" required tabindex="3" />
 
                 <label for="phone">เบอร์โทรศัพท์</label>
                 <input type="tel" id="phone" name="phone" placeholder="0812345678" pattern="0[0-9]{9}" maxlength="10"
-                    required />
+                    required tabindex="4" />
 
                 <label for="topic">หัวข้อ</label>
-
-                <label for="topic">หัวข้อ</label>
-                <select id="topic" name="topic">
+                <select id="topic" name="topic" tabindex="2">
                     <option value="question">สอบถามทั่วไป</option>
                     <option value="complaint">แจ้งปัญหา</option>
                 </select>
 
                 <label for="message">ข้อความ</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
+                <textarea id="message" name="message" rows="5" required tabindex="5"></textarea>
+
+                <input type="checkbox" id="newsletter" name="newsletter" value="yes" tabindex="6" />
+                <label for="newsletter">รับข่าวสารทางอีเมล</label>
             </fieldset>
 
-            <button type="submit">ส่งข้อความ</button>
-            <button type="button" aria-label="ปิดแบบฟอร์มติดต่อ">×</button>
+            <button type="submit" tabindex="7">ส่งข้อความ</button>
+            <button type="button" aria-label="ปิดแบบฟอร์มติดต่อ" tabindex="8">×</button>
         </form>
     </main>
 
