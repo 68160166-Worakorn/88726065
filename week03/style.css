@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+
+}
+
+body {
+  font-size: 1rem;
+  background-color: #f4f6f9;
+  /* สีพื้นหลังเทาอ่อน สบายตา */
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+/* จัดให้เนื้อหาหลักอยู่กึ่งกลางจอและกว้างไม่เกิน 800px */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* เปลี่ยนแต่ละ section ให้เป็นกล่องการ์ดสีขาว */
+section {
+  background-color: #ffffff;
+  padding: 20px 25px;
+  /* ระยะห่างขอบในกล่อง (border-box จะคุมไม่ให้กล่องล้น) */
+  margin-bottom: 20px;
+  /* ระยะห่างระหว่างกล่อง */
+  border: 1px solid #e0e0e0;
+  /* เส้นขอบบางๆ */
+  border-radius: 10px;
+  /* ทำมุมโค้งมน */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  /* ใส่เงาจางๆ ให้ดูมีมิติ */
+}
+
+.site-title {
+  font-size: 2rem;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.menu a:hover,
+.menu a:focus {
+  color: orange;
+}
+
+.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 10px;
+  background-color: lightblue;
+  /* ใส่สีเพิ่มเพื่อให้เห็นขอบเขตกล่องชัดขึ้น */
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  padding: 16px;
+  background-color: #2c3e50;
+}
+
+/*
+  สาเหตุที่ a:hover เดิม (ขั้นตอนที่ 2) ไม่เปลี่ยนเป็นสีส้ม
+  - a:hover  = pseudo-class 1 + element 1 -> specificity (0,1,1)
+  - .menu a  = class 1        + element 1 -> specificity (0,1,1)
+  - ทั้งสองกฎมีระดับเท่ากัน จึงตัดสินที่ลำดับการเขียน กฎที่อยู่หลังจะชนะ
+  - .menu a อยู่หลัง a:hover ค่า color: white จึงทับ color: orange
+    (ใน DevTools แท็บ Styles จะเห็น a:hover ถูกขีดฆ่า)
+  - วิธีแก้: ใช้ .menu a:hover, .menu a:focus ซึ่งมี specificity (0,2,1) สูงกว่า
+    ทำให้ชนะได้ไม่ว่าจะเขียนไว้ตรงไหน และ :focus ช่วยให้คนที่กด Tab เห็นสีเปลี่ยนด้วย
+*/
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
+.skill-cards {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.skill-card {
+  flex: 1;
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
+}
+
+img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table {
+  width: 100%;
+  /* ขยายตารางให้เต็มความกว้างของกล่องสีขาว */
+  border-collapse: collapse;
+  /* รวมเส้นขอบตารางให้ดูสะอาดตา */
+  margin-top: 15px;
+  /* เว้นระยะห่างจากหัวข้อด้านบนเล็กน้อย */
+}
+
+th,
+td {
+  padding: 10px 8px;
+  /* เพิ่มช่องไฟในแต่ละช่องไม่ให้ตัวหนังสือเบียดกัน */
+  border-bottom: 1px solid #eeeeee;
+  /* เพิ่มเส้นคั่นบางๆ ระหว่างแถว */
+}
+
+/* จัดแนวข้อความตามความเหมาะสมของข้อมูล */
+th:nth-child(1),
+td:nth-child(1) {
+  text-align: center;
+}
+
+/* รหัสวิชา: กึ่งกลาง */
+th:nth-child(2),
+td:nth-child(2) {
+  text-align: left;
+}
+
+/* ชื่อวิชา: ชิดซ้าย */
+th:nth-child(3),
+td:nth-child(3) {
+  text-align: center;
+}
+
+/* หน่วยกิต: กึ่งกลาง */
+th:nth-child(4),
+td:nth-child(4) {
+  text-align: center;
+}
+
+/* เกรดที่คาดหวัง: กึ่งกลาง */
+a:hover,
+a:focus {
+  color: orange;
+}
