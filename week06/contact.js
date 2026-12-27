@@ -3,6 +3,7 @@ function isValidName(name) {
 }
 
 // ตรวจตัวเอง: ทั้ง 3 บรรทัดต้องไม่แสดงข้อความ "Assertion failed" ใน Console
+// (console.assert พิมพ์ข้อความเตือนเมื่อเงื่อนไขในวงเล็บเป็น false ถ้าเป็น true จะไม่พิมพ์อะไร)
 console.assert(isValidName("กอ") === true);
 console.assert(isValidName("ก") === false);
 console.assert(isValidName("  ก ") === false);
